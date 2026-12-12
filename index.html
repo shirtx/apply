@@ -1,263 +1,678 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>MYGAME | Account</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYZZ FFZ — Panel UI</title>
+<style>
+  :root {
+    --bg: #050204;
+    --panel: #090407;
+    --card: #12070d;
+    --card-border: #3a1021;
+    --neon: #ff1e56;
+    --neon-bright: #ff3b70;
+    --neon-soft: rgba(255, 30, 86, 0.22);
+    --text: #f6eef2;
+    --muted: #8c6d7a;
+  }
 
-  <style>
-    * {
-      box-sizing: border-box;
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: radial-gradient(circle at 50% 45%, #240612 0%, #070205 65%, #030102 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-x: hidden;
+  }
+
+  .window {
+    width: 100%;
+    max-width: 780px;
+    background: var(--panel);
+    border: 1.5px solid var(--neon);
+    border-radius: 16px;
+    box-shadow:
+      0 0 24px rgba(255, 30, 86, 0.28),
+      inset 0 0 24px rgba(255, 30, 86, 0.08);
+    overflow: hidden;
+  }
+
+  /* Top Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid #2b0c18;
+    background: linear-gradient(90deg, #12050b, #090306 50%, #12050b);
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .back-btn {
+    background: transparent;
+    border: 0;
+    color: var(--neon);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 6px;
+    line-height: 1;
+  }
+
+  .brand-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--neon);
+    background: rgba(255, 30, 86, 0.14);
+    color: var(--neon-bright);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 0 10px rgba(255, 30, 86, 0.35);
+  }
+
+  .brand-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 30, 86, 0.45);
+  }
+
+  .apple-icon {
+    width: 18px;
+    height: 18px;
+    fill: #d8c7cf;
+    opacity: 0.85;
+  }
+
+  /* Main Body */
+  .body-grid {
+    display: flex;
+    min-height: 360px;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 112px;
+    flex-shrink: 0;
+    padding: 14px 10px;
+    border-right: 1px solid #260b16;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #070305;
+  }
+
+  .tab-btn {
+    width: 100%;
+    padding: 11px 6px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: 0.18s ease;
+  }
+
+  .tab-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .tab-btn.active {
+    color: #fff;
+    background: linear-gradient(180deg, rgba(255, 30, 86, 0.25), rgba(255, 30, 86, 0.08));
+    border-color: var(--neon);
+    box-shadow: 0 0 14px rgba(255, 30, 86, 0.28), inset 0 0 10px rgba(255, 30, 86, 0.15);
+  }
+
+  /* Content Area */
+  .content {
+    flex: 1;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .page {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeIn 0.16s ease;
+  }
+
+  .page.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 11px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    box-shadow: inset 0 0 12px rgba(255, 30, 86, 0.04);
+  }
+
+  .item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .item-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 30, 86, 0.45);
+    background: rgba(255, 30, 86, 0.1);
+    color: var(--neon-bright);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .item-icon svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .item-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .item-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Toggle Switch */
+  .switch {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 24px;
+    border-radius: 24px;
+    background: #231118;
+    border: 1px solid #4d192d;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.2s ease;
+  }
+
+  .switch::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    background: #9a7c89;
+    transition: 0.2s ease;
+  }
+
+  .switch:checked {
+    background: var(--neon);
+    border-color: var(--neon-bright);
+    box-shadow: 0 0 12px rgba(255, 30, 86, 0.55);
+  }
+
+  .switch:checked::before {
+    left: 22px;
+    background: #fff;
+  }
+
+  /* Visuals Preview & Real Character Stage */
+  .visual-box {
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .character-stage {
+    position: relative;
+    width: 165px;
+    height: 215px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, rgba(255, 30, 86, 0.18), rgba(8, 3, 6, 0.96) 75%);
+    border: 1px solid #3a1021;
+    box-shadow: inset 0 0 18px rgba(255, 30, 86, 0.12);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  /* เส้นเล็งแนวตั้ง/แนวนอนจางๆ สไตล์ ESP */
+  .character-stage::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed rgba(255, 30, 86, 0.28);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  .character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(255, 30, 86, 0.25));
+    z-index: 1;
+  }
+
+  .target-marker {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid #ff2962;
+    background: rgba(255, 30, 86, 0.24);
+    box-shadow: 0 0 14px #ff1e56, inset 0 0 6px #ffffff;
+    transition: top 0.22s ease, width 0.22s ease, height 0.22s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .target-marker::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ตำแหน่งเป้าหมายบนตัวละคร (ปรับ % ได้ตามรูปที่ตัด) */
+  .target-marker.head  { top: 17%; width: 22px; height: 22px; }
+  .target-marker.neck  { top: 26%; width: 18px; height: 18px; }
+  .target-marker.torso { top: 43%; width: 34px; height: 34px; }
+
+  .target-pills {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid #48162a;
+    background: #0b0408;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: 0.16s ease;
+  }
+
+  .pill-btn.active {
+    color: #fff;
+    border-color: var(--neon-bright);
+    background: rgba(255, 30, 86, 0.24);
+    box-shadow: 0 0 12px rgba(255, 30, 86, 0.35);
+  }
+
+  /* Bottom Launch Button */
+  .footer-bar {
+    padding: 12px 16px 16px;
+    border-top: 1px solid #260b16;
+    background: #070305;
+  }
+
+  .launch-btn {
+    width: 100%;
+    height: 46px;
+    border-radius: 11px;
+    border: 1.5px solid var(--neon-bright);
+    background: linear-gradient(90deg, #9e0b34, #ff1e56 50%, #9e0b34);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255, 30, 86, 0.38);
+    transition: 0.16s ease;
+  }
+
+  .launch-btn:active {
+    transform: scale(0.99);
+    filter: brightness(1.12);
+  }
+
+  /* Status Overlay Modal */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 1, 2, 0.78);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .overlay.show {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 340px;
+    padding: 22px 20px;
+    border-radius: 15px;
+    background: #0c0409;
+    border: 1.5px solid var(--neon);
+    box-shadow: 0 0 28px rgba(255, 30, 86, 0.35);
+    text-align: center;
+  }
+
+  .code-mark {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--neon-bright);
+    text-shadow: 0 0 12px rgba(255, 30, 86, 0.6);
+    margin-bottom: 10px;
+  }
+
+  .modal-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 99px;
+    background: #240b15;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff1e56, #ff6b93);
+    box-shadow: 0 0 10px var(--neon);
+    transition: width 0.25s ease;
+  }
+
+  @media (max-width: 520px) {
+    .sidebar {
+      width: 84px;
+      padding: 12px 6px;
     }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 24px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(ellipse at top, #401010 0%, #160909 35%, #070707 75%);
-      color: white;
-      font-family: Arial, sans-serif;
+    .tab-btn {
+      font-size: 9px;
+      padding: 10px 4px;
     }
-
-    .panel {
-      width: 100%;
-      max-width: 390px;
-      padding: 28px 22px;
-      border: 1px solid #632323;
-      border-radius: 18px;
-      background: rgba(15, 15, 15, 0.97);
-      box-shadow: 0 0 35px #000;
-    }
-
-    .logo {
-      text-align: center;
-      font-size: 30px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: #ff3333;
-      text-shadow: 0 0 18px #8c1111;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #aaa;
-      font-size: 13px;
-      margin: 8px 0 26px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .tabs button {
-      flex: 1;
-      padding: 12px 5px;
-      color: #aaa;
-      background: #202020;
-      border: 1px solid #333;
-      border-radius: 9px;
-      font-weight: bold;
-    }
-
-    .tabs button.active {
-      color: white;
-      background: #b51e25;
-      border-color: #ed343b;
-    }
-
-    label {
-      display: block;
-      margin: 14px 0 7px;
-      color: #ddd;
-      font-size: 13px;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px;
-      color: white;
-      background: #090909;
-      border: 1px solid #363636;
-      border-radius: 9px;
-      outline: none;
-      font-size: 14px;
-    }
-
-    input:focus {
-      border-color: #e63239;
-    }
-
-    .submit {
-      width: 100%;
-      margin-top: 22px;
-      padding: 14px;
-      color: white;
-      background: linear-gradient(90deg, #a9161d, #ed3038);
-      border: 0;
-      border-radius: 9px;
-      font-size: 15px;
-      font-weight: bold;
-    }
-
-    .message {
-      display: none;
-      margin-top: 18px;
+    .content {
       padding: 12px;
-      border-radius: 8px;
-      background: #202020;
-      color: #ddd;
-      font-size: 13px;
-      line-height: 1.7;
-      overflow-wrap: anywhere;
     }
-
-    .notice {
-      margin-top: 22px;
-      color: #777;
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.7;
+    .item-title {
+      font-size: 12px;
     }
-
-    .uid {
-      color: #ff5555;
-      font-weight: bold;
-      font-size: 19px;
-    }
-
-    .hidden {
-      display: none;
-    }
-  </style>
+  }
+</style>
 </head>
-
 <body>
-  <main class="panel">
-    <div class="logo">MYGAME</div>
-    <div class="subtitle">GAME ACCOUNT SYSTEM</div>
 
-    <div class="tabs">
-      <button id="registerTab" class="active" type="button">
-        สมัครสมาชิก
-      </button>
-      <button id="loginTab" type="button">
-        เข้าสู่ระบบ
-      </button>
+<div class="window">
+  <div class="topbar">
+    <div class="brand-left">
+      <button class="back-btn" title="Back" aria-label="Back">&#8592;</button>
+      <div class="brand-badge">H</div>
+      <div class="brand-title">HYZZ FFZ</div>
     </div>
+    <svg class="apple-icon" viewBox="0 0 24 24">
+      <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+    </svg>
+  </div>
 
-    <form id="registerForm">
-      <label for="regUser">ชื่อผู้ใช้</label>
-      <input id="regUser" minlength="3" maxlength="20"
-        autocomplete="username" required
-        placeholder="ตั้งชื่อผู้ใช้">
-
-      <label for="regPass">รหัสผ่าน</label>
-      <input id="regPass" type="password" minlength="8"
-        autocomplete="new-password" required
-        placeholder="อย่างน้อย 8 ตัวอักษร">
-
-      <label for="regConfirm">ยืนยันรหัสผ่าน</label>
-      <input id="regConfirm" type="password"
-        autocomplete="new-password" required
-        placeholder="กรอกรหัสผ่านอีกครั้ง">
-
-      <button class="submit" type="submit">
-        สมัครสมาชิก
+  <div class="body-grid">
+    <aside class="sidebar">
+      <button class="tab-btn active" onclick="switchTab('config', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>CONFIG</span>
       </button>
-    </form>
 
-    <form id="loginForm" class="hidden">
-      <label for="loginUser">ชื่อผู้ใช้</label>
-      <input id="loginUser" autocomplete="username"
-        required placeholder="ชื่อผู้ใช้ที่สมัครไว้">
-
-      <label for="loginPass">รหัสผ่าน</label>
-      <input id="loginPass" type="password"
-        autocomplete="current-password" required
-        placeholder="รหัสผ่านของคุณ">
-
-      <button class="submit" type="submit">
-        เข้าสู่ระบบ
+      <button class="tab-btn" onclick="switchTab('ajustes', this)">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+        <span>AJUSTES</span>
       </button>
-    </form>
 
-    <div id="message" class="message" role="status"></div>
+      <button class="tab-btn" onclick="switchTab('visuais', this)">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>VISUAIS</span>
+      </button>
+    </aside>
 
-    <div class="notice">
-      MYGAME เป็นโปรเจกต์เกมอิสระ<br>
-      ไม่ใช่ระบบบัญชีทางการของ Garena หรือ Free Fire
+    <main class="content">
+      <!-- CONFIG -->
+      <section class="page active" id="page-config">
+        <div class="item-card">
+          <div class="item-left">
+            <div class="item-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div>
+              <div class="item-title">Controles de Recuo</div>
+              <div class="item-sub">Reduz o recuo da arma</div>
+            </div>
+          </div>
+          <input type="checkbox" class="switch">
+        </div>
+
+        <div class="item-card">
+          <div class="item-left">
+            <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/></svg></div>
+            <div>
+              <div class="item-title">Ajuste de Sensibilidade</div>
+              <div class="item-sub">Melhora a sensibilidade</div>
+            </div>
+          </div>
+          <input type="checkbox" class="switch">
+        </div>
+
+        <div class="item-card">
+          <div class="item-left">
+            <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+            <div>
+              <div class="item-title">Otimização de Toque</div>
+              <div class="item-sub">Responsividade do toque</div>
+            </div>
+          </div>
+          <input type="checkbox" class="switch">
+        </div>
+
+        <div class="item-card">
+          <div class="item-left">
+            <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div>
+              <div class="item-title">Estabilidade da Mira</div>
+              <div class="item-sub">Estabilidade ao mirar</div>
+            </div>
+          </div>
+          <input type="checkbox" class="switch">
+        </div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section class="page" id="page-ajustes">
+        <div class="item-card">
+          <div class="item-left">
+            <div class="item-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div>
+              <div class="item-title">Desbloqueio de FPS</div>
+              <div class="item-sub">Taxa de quadros suavizada</div>
+            </div>
+          </div>
+          <input type="checkbox" class="switch">
+        </div>
+
+        <div class="item-card">
+          <div class="item-left">
+            <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div>
+              <div class="item-title">Campo de Visão</div>
+              <div class="item-sub">Aumenta o FOV em campo</div>
+            </div>
+          </div>
+          <input type="checkbox" class="switch">
+        </div>
+
+        <div class="item-card">
+          <div class="item-left">
+            <div class="item-icon"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg></div>
+            <div>
+              <div class="item-title">Otimização de Latência</div>
+              <div class="item-sub">Reduz atraso de rede</div>
+            </div>
+          </div>
+          <input type="checkbox" class="switch">
+        </div>
+      </section>
+
+      <!-- VISUAIS -->
+      <section class="page" id="page-visuais">
+        <div class="item-card">
+          <div class="item-left">
+            <div class="item-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></div>
+            <div>
+              <div class="item-title">Forçar Ajuste de Mira</div>
+              <div class="item-sub">Alvo visual selecionado</div>
+            </div>
+          </div>
+          <input type="checkbox" class="switch" checked>
+        </div>
+
+        <div class="visual-box">
+          <div class="character-stage" id="characterStage">
+            <!-- นำไฟล์รูปตัวละครที่ตัดพื้นหลังแล้วชื่อ ff-character.png มาวางในโฟลเดอร์เดียวกัน -->
+            <img src="ff-character.png" alt="Free Fire Character" class="character-img" onerror="this.style.opacity='0.15'">
+            <div class="target-marker head" id="targetMarker"></div>
+          </div>
+
+          <div class="target-pills">
+            <button class="pill-btn active" onclick="selectPart('head', this)">CABEÇA</button>
+            <button class="pill-btn" onclick="selectPart('neck', this)">PESCOÇO</button>
+            <button class="pill-btn" onclick="selectPart('torso', this)">TRONCO</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="footer-bar">
+    <button class="launch-btn" onclick="startLaunch()">&#9654; ABRIR FREE FIRE</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal-card">
+    <div class="code-mark">&lt;/&gt;</div>
+    <div class="modal-text" id="modalText">Injetando ESP...</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
     </div>
-  </main>
+  </div>
+</div>
 
-  <script>
-    const registerForm = document.getElementById("registerForm");
-    const loginForm = document.getElementById("loginForm");
-    const registerTab = document.getElementById("registerTab");
-    const loginTab = document.getElementById("loginTab");
-    const message = document.getElementById("message");
+<script>
+  function switchTab(name, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
 
-    function showMessage(text) {
-      message.style.display = "block";
-      message.textContent = text;
-    }
+  function selectPart(part, btn) {
+    document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
 
-    function switchTab(isRegister) {
-      registerForm.classList.toggle("hidden", !isRegister);
-      loginForm.classList.toggle("hidden", isRegister);
-      registerTab.classList.toggle("active", isRegister);
-      loginTab.classList.toggle("active", !isRegister);
-      message.style.display = "none";
-    }
+    const marker = document.getElementById('targetMarker');
+    marker.classList.remove('head', 'neck', 'torso');
+    marker.classList.add(part);
+  }
 
-    registerTab.addEventListener("click", () => switchTab(true));
-    loginTab.addEventListener("click", () => switchTab(false));
+  function startLaunch() {
+    const overlay = document.getElementById('overlay');
+    const text = document.getElementById('modalText');
+    const bar = document.getElementById('progressFill');
 
-    registerForm.addEventListener("submit", function(event) {
-      event.preventDefault();
+    overlay.classList.add('show');
+    text.textContent = 'Injetando ESP...';
+    bar.style.width = '45%';
 
-      const username = document.getElementById("regUser").value.trim();
-      const password = document.getElementById("regPass").value;
-      const confirm = document.getElementById("regConfirm").value;
+    setTimeout(() => {
+      text.textContent = 'Abrindo App...';
+      bar.style.width = '100%';
+    }, 900);
 
-      if (username.length < 3) {
-        showMessage("ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร");
-        return;
-      }
+    setTimeout(() => {
+      overlay.classList.remove('show');
+      bar.style.width = '0%';
+    }, 1800);
+  }
+</script>
 
-      if (password.length < 8) {
-        showMessage("รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร");
-        return;
-      }
-
-      if (password !== confirm) {
-        showMessage("รหัสผ่านทั้งสองช่องไม่ตรงกัน");
-        return;
-      }
-
-      showMessage(
-        "ตรวจสอบข้อมูลเบื้องต้นผ่านแล้ว!\n" +
-        "ขั้นต่อไปต้องเชื่อม Supabase เพื่อสร้างบัญชีจริง\n" +
-        "ตอนนี้ยังไม่ได้สมัครหรือบันทึกบัญชี"
-      );
-    });
-
-    loginForm.addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      showMessage(
-        "ระบบเข้าสู่ระบบยังไม่เชื่อมฐานข้อมูล\n" +
-        "เราจะเปิดใช้งานหลังตั้งค่า Supabase"
-      );
-    });
-  </script>
 </body>
 </html>
-```
-        
