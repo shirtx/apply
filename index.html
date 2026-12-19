@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HYZZ FFZ — Panel UI</title>
+<title>Shirtffx — Panel UI</title>
 <style>
   :root {
     --bg: #050204;
@@ -96,11 +96,11 @@
     text-shadow: 0 0 10px rgba(255, 30, 86, 0.45);
   }
 
-  .apple-icon {
-    width: 18px;
-    height: 18px;
+  .android-icon {
+    width: 20px;
+    height: 20px;
     fill: #d8c7cf;
-    opacity: 0.85;
+    opacity: 0.9;
   }
 
   /* Main Body */
@@ -289,11 +289,11 @@
     border: 1px solid #3a1021;
     box-shadow: inset 0 0 18px rgba(255, 30, 86, 0.12);
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
   }
 
-  /* เส้นเล็งแนวตั้ง/แนวนอนจางๆ สไตล์ ESP */
+  /* เส้นกรอบประสไตล์ ESP */
   .character-stage::before {
     content: "";
     position: absolute;
@@ -303,13 +303,11 @@
     pointer-events: none;
   }
 
-  .character-img {
+  .character-svg {
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: center bottom;
     pointer-events: none;
-    filter: drop-shadow(0 0 10px rgba(255, 30, 86, 0.25));
+    filter: drop-shadow(0 0 10px rgba(255, 20, 60, 0.45));
     z-index: 1;
   }
 
@@ -318,8 +316,8 @@
     left: 50%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border: 2px solid #ff2962;
-    background: rgba(255, 30, 86, 0.24);
+    border: 2px solid #ffffff;
+    background: rgba(255, 30, 86, 0.35);
     box-shadow: 0 0 14px #ff1e56, inset 0 0 6px #ffffff;
     transition: top 0.22s ease, width 0.22s ease, height 0.22s ease;
     pointer-events: none;
@@ -338,10 +336,10 @@
     transform: translate(-50%, -50%);
   }
 
-  /* ตำแหน่งเป้าหมายบนตัวละคร (ปรับ % ได้ตามรูปที่ตัด) */
-  .target-marker.head  { top: 17%; width: 22px; height: 22px; }
-  .target-marker.neck  { top: 26%; width: 18px; height: 18px; }
-  .target-marker.torso { top: 43%; width: 34px; height: 34px; }
+  /* ตำแหน่งเป้าหมายบนตัวละคร */
+  .target-marker.head  { top: 19%; width: 22px; height: 22px; }
+  .target-marker.neck  { top: 30%; width: 18px; height: 18px; }
+  .target-marker.torso { top: 44%; width: 32px; height: 32px; }
 
   .target-pills {
     display: flex;
@@ -398,65 +396,6 @@
     filter: brightness(1.12);
   }
 
-  /* Status Overlay Modal */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 1, 2, 0.78);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 50;
-  }
-
-  .overlay.show {
-    display: flex;
-  }
-
-  .modal-card {
-    width: 100%;
-    max-width: 340px;
-    padding: 22px 20px;
-    border-radius: 15px;
-    background: #0c0409;
-    border: 1.5px solid var(--neon);
-    box-shadow: 0 0 28px rgba(255, 30, 86, 0.35);
-    text-align: center;
-  }
-
-  .code-mark {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--neon-bright);
-    text-shadow: 0 0 12px rgba(255, 30, 86, 0.6);
-    margin-bottom: 10px;
-  }
-
-  .modal-text {
-    font-size: 13px;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 14px;
-  }
-
-  .progress-track {
-    width: 100%;
-    height: 6px;
-    border-radius: 99px;
-    background: #240b15;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #ff1e56, #ff6b93);
-    box-shadow: 0 0 10px var(--neon);
-    transition: width 0.25s ease;
-  }
-
   @media (max-width: 520px) {
     .sidebar {
       width: 84px;
@@ -481,11 +420,12 @@
   <div class="topbar">
     <div class="brand-left">
       <button class="back-btn" title="Back" aria-label="Back">&#8592;</button>
-      <div class="brand-badge">H</div>
-      <div class="brand-title">HYZZ FFZ</div>
+      <div class="brand-badge">S</div>
+      <div class="brand-title">Shirtffx</div>
     </div>
-    <svg class="apple-icon" viewBox="0 0 24 24">
-      <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+    <!-- โลโก้ Android -->
+    <svg class="android-icon" viewBox="0 0 24 24">
+      <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
     </svg>
   </div>
 
@@ -606,8 +546,21 @@
 
         <div class="visual-box">
           <div class="character-stage" id="characterStage">
-            <!-- นำไฟล์รูปตัวละครที่ตัดพื้นหลังแล้วชื่อ ff-character.png มาวางในโฟลเดอร์เดียวกัน -->
-            <img src="ff-character.png" alt="Free Fire Character" class="character-img" onerror="this.style.opacity='0.15'">
+            <!-- หุ่นตัวละครสีแดงทึบฝังเป็น SVG สมดุล ไม่มีพื้นหลังขาว -->
+            <svg class="character-svg" viewBox="0 0 165 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- หัว -->
+              <circle cx="82.5" cy="40" r="18.5" fill="#ff001e"/>
+              <!-- คอและลำตัว -->
+              <line x1="82.5" y1="56" x2="82.5" y2="122" stroke="#ff001e" stroke-width="8" stroke-linecap="round"/>
+              <!-- แขนซ้าย -->
+              <polyline points="82.5,67 64,73 45,118" fill="none" stroke="#ff001e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- แขนขวา -->
+              <polyline points="82.5,67 101,73 120,118" fill="none" stroke="#ff001e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- ขาซ้าย -->
+              <polyline points="82.5,120 73,132 61,188" fill="none" stroke="#ff001e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- ขาขวา -->
+              <polyline points="82.5,120 92,132 104,188" fill="none" stroke="#ff001e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <div class="target-marker head" id="targetMarker"></div>
           </div>
 
@@ -622,17 +575,7 @@
   </div>
 
   <div class="footer-bar">
-    <button class="launch-btn" onclick="startLaunch()">&#9654; ABRIR FREE FIRE</button>
-  </div>
-</div>
-
-<div class="overlay" id="overlay">
-  <div class="modal-card">
-    <div class="code-mark">&lt;/&gt;</div>
-    <div class="modal-text" id="modalText">Injetando ESP...</div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
+    <button class="launch-btn" onclick="launchGame()">&#9654; ABRIR FREE FIRE</button>
   </div>
 </div>
 
@@ -653,24 +596,9 @@
     marker.classList.add(part);
   }
 
-  function startLaunch() {
-    const overlay = document.getElementById('overlay');
-    const text = document.getElementById('modalText');
-    const bar = document.getElementById('progressFill');
-
-    overlay.classList.add('show');
-    text.textContent = 'Injetando ESP...';
-    bar.style.width = '45%';
-
-    setTimeout(() => {
-      text.textContent = 'Abrindo App...';
-      bar.style.width = '100%';
-    }, 900);
-
-    setTimeout(() => {
-      overlay.classList.remove('show');
-      bar.style.width = '0%';
-    }, 1800);
+  function launchGame() {
+    window.location.href =
+  "intent://#Intent;scheme=freefire;package=com.dts.freefireth;end";
   }
 </script>
 
