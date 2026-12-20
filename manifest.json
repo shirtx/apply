@@ -1,13 +1,13 @@
 {
   "name": "Shirtffx",
-  "short_naCapCutShirtffx",
+  "short_name": "Shirtffx",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "./IMG_20261206_095423.png",
+      "src": "./สีดำบนพื้นหลังเรียบ.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
