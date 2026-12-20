@@ -1,3 +1,4 @@
+
 {
   "name": "Shirtffx",
   "short_name": "Shirtffx",
@@ -7,7 +8,7 @@
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "./สีดำบนพื้นหลังเรียบ.png",
+      "src": "./ตัวอักษร S สีดำบนพื้นหลังเรียบ.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
